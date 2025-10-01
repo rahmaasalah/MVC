@@ -1,0 +1,20 @@
+﻿@model Taskonemvc.ViewModel.DepInfoVM
+
+<div class="card" style="width: 18rem;">
+    <img src="/images/imge1.png" class="card-img-top" alt="">
+    <div class="card-body">
+        <h5>Name: </h5><h5 class="card-title">@Model.Name</h5>
+        <h5>Manager: </h5><p class="card-text">@Model.Manager</p>
+        <h5>N.Students </h5><p class="card-text">@Model.StudentCount</p>
+        <!--<h5>N.Instructors </h5><p class="card-text">@Model.InstructorCount</p>-->
+        <!--<h5>Instructor Names </h5>-->
+        <br />
+        <h5>Students Names </h5>
+        @foreach (var s in Model.StdNames)
+        {
+            <ul>
+                <li>@s</li>
+            </ul>
+        }
+    </div>
+</div>

@@ -1,0 +1,25 @@
+﻿
+<a href="/Student/Add" class="btn btn-primary">Create</a>
+<table class=" table">
+    <thead>
+        <tr>
+            <th scope="col">SSN</th>
+            <th scope="col">Age</th>
+            <th scope="col">Name</th>
+            <th scope="col">Address</th>
+            <th scope="col">Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var d in Model)
+        {
+            <tr>
+                <td>@d.SSN</td>
+                <td>@d.Age</td>
+                <td>@d.Name</td>
+                <td>@d.Address</td>
+                <td>@d.Image</td>
+            </tr>
+        }
+    </tbody>
+</table>
