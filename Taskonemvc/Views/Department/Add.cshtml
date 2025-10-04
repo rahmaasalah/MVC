@@ -1,0 +1,18 @@
+﻿@model Department
+
+<form method="post" asp-action="SaveNew" asp-controller="Department">
+    <div>
+        <label asp-for="Name"></label>
+        <input class="form form-control" asp-for="Name" />
+    </div>
+    <div>
+        <label asp-for="Manager"></label>
+        <input class="form form-control" asp-for="Manager" />
+    </div>
+    <br />
+    <input type="submit" name="Add" class="btn btn-success" />
+</form>
+<br />
+<a asp-action="GetAll" asp-controller="Department" class="btn btn-danger">
+    Back To List
+</a>

@@ -1,5 +1,5 @@
 ﻿@model Student
-<form action="/Student/Addnew">
+<form action="/Student/Addnew" method="post">
     <div class="form-group">
         <label for="exampleInputEmail1">Name</label>
         <input type="text" class="form-control" name="Name" value="@Model?.Name">
@@ -15,6 +15,10 @@
     <div class="form-group">
         <label for="exampleInputPassword1">DeptId</label>
         <input type="number" class="form-control" name="DeptId" value="@Model?.DeptId">
+    </div>
+    <div>
+        <label for="exampleInputPassword1">ImageURL</label>
+        <input type="text" class="form-control" name="Image" value="@Model?.Image">
     </div>
     <button type="submit" class="btn btn-primary">Submit</button>
 </form>

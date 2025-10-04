@@ -82,7 +82,7 @@ namespace Taskonemvc.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("DepartmentId")
+                    b.Property<int>("DeptId")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -94,7 +94,7 @@ namespace Taskonemvc.Migrations
 
                     b.HasKey("SSN");
 
-                    b.HasIndex("DepartmentId");
+                    b.HasIndex("DeptId");
 
                     b.ToTable("Instrucrors");
                 });
@@ -187,7 +187,7 @@ namespace Taskonemvc.Migrations
                 {
                     b.HasOne("Taskonemvc.Models.Department", "Department")
                         .WithMany("Instrucrors")
-                        .HasForeignKey("DepartmentId")
+                        .HasForeignKey("DeptId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

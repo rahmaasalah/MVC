@@ -6,8 +6,14 @@
         <h5>Name: </h5><h5 class="card-title">@Model.Name</h5>
         <h5>Manager: </h5><p class="card-text">@Model.Manager</p>
         <h5>N.Students </h5><p class="card-text">@Model.StudentCount</p>
-        <!--<h5>N.Instructors </h5><p class="card-text">@Model.InstructorCount</p>-->
-        <!--<h5>Instructor Names </h5>-->
+        <h5>N.Instructors </h5><p class="card-text">@Model.InstructorCount</p>
+        <h5>Instructor Names </h5>
+        @foreach (var i in Model.InsNames)
+        {
+            <ul>
+                <li>@i</li>
+            </ul>
+        }
         <br />
         <h5>Students Names </h5>
         @foreach (var s in Model.StdNames)

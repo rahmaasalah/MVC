@@ -1,0 +1,26 @@
+﻿@model StudentwithdeptlistVM
+
+<form method="post" asp-action="Edit" asp-controller="Student">
+    <div>
+        <label asp-for="Name"></label>
+        <input class="form form-control" asp-for="Name" />
+    </div>
+    <div>
+        <label asp-for="Age"></label>
+        <input class="form form-control" asp-for="Age" />
+    </div>
+    <div>
+        <label asp-for="Address"></label>
+        <input class="form form-control" asp-for="Address" />
+    </div>
+    <div>
+        <label asp-for="DeptId"></label>
+        <input class="form form-control" asp-for="DeptId" />
+    </div>
+    <div>
+        <label asp-for="Image"></label>
+        <input class="form form-control" asp-for="Image" />
+    </div>
+
+
+</form>

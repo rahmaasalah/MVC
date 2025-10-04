@@ -1,0 +1,43 @@
+﻿@model List<Instrucror>
+
+@{
+    ViewData["Title"] = "Instructors List";
+}
+
+<h1>Instructors List</h1>
+
+<p>
+    <a asp-action="Add" class="btn btn-primary">Add New Instructor</a>
+</p>
+
+---
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-hover table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().SSN)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Age)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Salary)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Degree)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Department)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var inst in Model)
+            {
+                <tr>
+                    <td>@inst.SSN</td>
+                    <td>@inst.Name</td>
+                    <td>@inst.Age</td>
+                    <td>@inst.Salary</td>
+                    <td>@inst.Degree</td>
+
+                    <td>@(inst.Department?.Name ?? "N/A")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -12,6 +12,8 @@ namespace Taskonemvc.Models
         public int Salary { get; set; }
         public string Address { get; set; }
         public string Degree { get; set; }
+        public int DeptId { get; set; }
+        [ForeignKey(nameof(DeptId))]
         public Department Department { get; set; }
         public virtual List<InstructorCourse> InstructorCourse { get; set; } = new List<InstructorCourse>();
 

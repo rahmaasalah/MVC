@@ -1,0 +1,40 @@
+﻿@model List<Department>
+
+<h1>Departments List</h1>
+
+<p>
+    <a asp-action="Add" class="btn btn-primary">Create New</a>
+</p>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().Id)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Name)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Manager)</th>
+                <th>Students Count</th>
+                <th>Instructors Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dept in Model)
+            {
+                <tr>
+                    <td>@dept.Id</td>
+                    <td>@dept.Name</td>
+                    <td>@dept.Manager</td>
+                    <td>@dept?.students.Count</td>
+                    <td>@dept?.Instrucrors.Count</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info" role="alert">
+        No departments found in the database.
+    </div>
+}
