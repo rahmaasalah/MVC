@@ -1,6 +1,7 @@
 ﻿@model StudentwithdeptlistVM
 
-<form method="post" asp-action="Edit" asp-controller="Student">
+<form method="post" asp-action="EditSave" asp-controller="Student">
+    <input type="hidden" asp-for="SSN" />
     <div>
         <label asp-for="Name"></label>
         <input class="form form-control" asp-for="Name" />
@@ -20,6 +21,11 @@
     <div>
         <label asp-for="Image"></label>
         <input class="form form-control" asp-for="Image" />
+    </div>
+    <div class="form-group mt-4">
+        <input type="submit" value="Save Changes" class="btn btn-primary" />
+
+        <a asp-action="getAll" class="btn btn-secondary">Back to List</a>
     </div>
 
 

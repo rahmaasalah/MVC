@@ -89,5 +89,39 @@ namespace Taskonemvc.Controllers
 
             return View("Edit", d);
         }
+        [HttpGet]
+        public IActionResult Delete(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+
+            var dep = db.Departments.FirstOrDefault(d => d.Id == id);
+
+            if (dep == null)
+            {
+                return NotFound();
+            }
+            return View("Delete", dep);
+        }
+
+        [HttpPost]
+        [ActionName("Delete")] 
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var dep = db.Departments.FirstOrDefault(d => d.Id == id);
+
+            if (dep == null)
+            {
+                return NotFound();
+            }
+
+            db.Departments.Remove(dep);
+
+            db.SaveChanges();
+
+            return RedirectToAction(nameof(GetAll));
+        }
     }
 }

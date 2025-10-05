@@ -71,6 +71,7 @@ namespace Taskonemvc.Controllers
             var std = db.Students.FirstOrDefault(s=> s.SSN == id);
             List<Department> DepartmentList = db.Departments.ToList();
             StudentwithdeptlistVM svm = new StudentwithdeptlistVM();
+            svm.SSN = std.SSN;
             svm.Name = std.Name;
             svm.Address = std.Address;
             svm.Age = std.Age;
@@ -78,28 +79,55 @@ namespace Taskonemvc.Controllers
             svm.DeptId = std.DeptId;
             svm.DeptList = DepartmentList;
 
-            return View("Edit", svm);
+            return View("EditSave", svm);
         }
-        public IActionResult EditSave(Student s, int id)
+        public IActionResult EditSave(StudentwithdeptlistVM svm)
         {
-            if (s.Name != null)
+            if (svm.Name != null)
             {
-                Student stud = db.Students.FirstOrDefault(s=> s.SSN == id);
-                if(stud != null)
+                Student stud = db.Students.FirstOrDefault(s => s.SSN == svm.SSN);
+
+                if (stud != null)
                 {
-                    stud.Name = s.Name;
-                    stud.Age = s.Age;
-                    stud.Address = s.Address;
-                    stud.Image = s.Image;
-                    stud.DeptId = s.DeptId;
+                    stud.Name = svm.Name;
+                    stud.Age = svm.Age;
+                    stud.Address = svm.Address;
+                    stud.Image = svm.Image;
+                    stud.DeptId = svm.DeptId;
                     db.SaveChanges();
+                    return RedirectToAction(nameof(getAll));
                 }
                 else
                 {
                     return NotFound();
                 }
             }
-            return View("Edit", s);
+            return View("Edit", svm);
+        }
+        public IActionResult Delete(int id)
+        {
+            var std = db.Students.FirstOrDefault(s => s.SSN == id);
+
+            if (std == null)
+            {
+                return NotFound();
+            }
+            return View(std);
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var std = db.Students.FirstOrDefault(s => s.SSN == id);
+
+            if (std != null)
+            {
+                db.Students.Remove(std);
+                db.SaveChanges();
+                return RedirectToAction(nameof(getAll));
+            }
+
+            return NotFound();
         }
     }
 }

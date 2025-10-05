@@ -1,0 +1,42 @@
+﻿@model Department
+
+<h3>Are you absolutely sure you want to delete the department: <span>@Model.Name</span>?</h3>
+<hr />
+
+<div>
+    <h4>Department Details</h4>
+    <dl class="row">
+
+        <dt class="col-sm-3">
+            ID:
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+
+        <dt class="col-sm-3">
+            Name:
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt class="col-sm-3">
+            Manager:
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Manager)
+        </dd>
+
+    </dl>
+
+    <form asp-action="Delete" method="post">
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mt-4">
+            <input type="submit" value="Confirm Delete" class="btn btn-danger" /> |
+            <a asp-action="GetAll" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
