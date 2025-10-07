@@ -12,5 +12,7 @@ namespace Taskonemvc.ViewModel
         public int StudentDepartment { get; set; }
         public List<Department> Departmentlist {  get; set; }
         public string DepartmentName { get; set; }
+        public List<CourseResultVM> CoursesResults { get; set; } = new List<CourseResultVM>();
+
     }
 }

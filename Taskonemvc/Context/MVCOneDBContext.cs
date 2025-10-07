@@ -9,26 +9,49 @@ namespace Taskonemvc.Context
         public virtual DbSet<Department> Departments { get; set; }
         public virtual DbSet<Instrucror> Instrucrors { get; set; }
         public virtual DbSet<Course> Courses { get; set; }
+        public DbSet<StudentCourse> StudentCourses { get; set; }
+        public virtual DbSet<InstructorCourse> InstructorCourses { get; set; }
+
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer("Data Source=.\\SQLEXPRESS;Initial Catalog=firstmvc;Integrated Security=True;Trust Server Certificate=True");
+            optionsBuilder.UseSqlServer("Data Source=.\\SQLEXPRESS;Initial Catalog=MVC_Task1;Integrated Security=True;Trust Server Certificate=True");
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<StudentCourse>(sc =>
             {
-                sc.HasKey(s=> new {s.stdID, s.crsID });
+                sc.HasKey(s => new { s.stdID, s.crsID });
+                sc.HasOne(sc => sc.student)
+                  .WithMany(s => s.StudentCourse)
+                  .HasForeignKey(sc => sc.stdID);
+
+                sc.HasOne(sc => sc.course)
+                  .WithMany(c => c.StudentCourse) 
+                  .HasForeignKey(sc => sc.crsID);
             });
+
             modelBuilder.Entity<InstructorCourse>(ic =>
             {
                 ic.HasKey(i => new { i.InsID, i.CrsID });
-            });        {
+                ic.HasOne(ic => ic.instrucror)
+                  .WithMany(i => i.InstructorCourse)
+                  .HasForeignKey(ic => ic.InsID);
+                ic.HasOne(ic => ic.course)
+                  .WithMany(c => c.InstructorCourse)
+                  .HasForeignKey(ic => ic.CrsID);
+            });
+
             modelBuilder.Entity<Student>()
                 .HasOne(s => s.Department)
-                .WithMany(d => d.students) 
+                .WithMany(d => d.students)
                 .HasForeignKey(s => s.DeptId);
-        }
+
+            modelBuilder.Entity<Instrucror>()
+                .HasOne(i => i.Department)
+                .WithMany(d => d.Instrucrors)
+                .HasForeignKey(i => i.DeptId);
+
             base.OnModelCreating(modelBuilder);
         }
     }

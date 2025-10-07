@@ -5,7 +5,7 @@
 namespace Taskonemvc.Migrations
 {
     /// <inheritdoc />
-    public partial class edit : Migration
+    public partial class InitialSetup : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,6 +16,8 @@ namespace Taskonemvc.Migrations
                 {
                     Num = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
+                    Degree = table.Column<int>(type: "int", nullable: false),
+                    MinDegree = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Topic = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
@@ -86,24 +88,24 @@ namespace Taskonemvc.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "InstructorCourse",
+                name: "InstructorCourses",
                 columns: table => new
                 {
                     InsID = table.Column<int>(type: "int", nullable: false),
                     CrsID = table.Column<int>(type: "int", nullable: false),
-                    Hours = table.Column<int>(type: "int", nullable: false),
+                    Hours = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_InstructorCourse", x => new { x.InsID, x.CrsID });
+                    table.PrimaryKey("PK_InstructorCourses", x => new { x.InsID, x.CrsID });
                     table.ForeignKey(
-                        name: "FK_InstructorCourse_Courses_CrsID",
+                        name: "FK_InstructorCourses_Courses_CrsID",
                         column: x => x.CrsID,
                         principalTable: "Courses",
                         principalColumn: "Num",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_InstructorCourse_Instrucrors_InsID",
+                        name: "FK_InstructorCourses_Instrucrors_InsID",
                         column: x => x.InsID,
                         principalTable: "Instrucrors",
                         principalColumn: "SSN",
@@ -111,24 +113,24 @@ namespace Taskonemvc.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "StudentCourse",
+                name: "StudentCourses",
                 columns: table => new
                 {
                     stdID = table.Column<int>(type: "int", nullable: false),
                     crsID = table.Column<int>(type: "int", nullable: false),
-                    grade = table.Column<int>(type: "int", nullable: false),
+                    grade = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_StudentCourse", x => new { x.stdID, x.crsID });
+                    table.PrimaryKey("PK_StudentCourses", x => new { x.stdID, x.crsID });
                     table.ForeignKey(
-                        name: "FK_StudentCourse_Courses_crsID",
+                        name: "FK_StudentCourses_Courses_crsID",
                         column: x => x.crsID,
                         principalTable: "Courses",
                         principalColumn: "Num",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_StudentCourse_Students_stdID",
+                        name: "FK_StudentCourses_Students_stdID",
                         column: x => x.stdID,
                         principalTable: "Students",
                         principalColumn: "SSN",
@@ -141,24 +143,14 @@ namespace Taskonemvc.Migrations
                 column: "DeptId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_InstructorCourse_CrsID",
-                table: "InstructorCourse",
+                name: "IX_InstructorCourses_CrsID",
+                table: "InstructorCourses",
                 column: "CrsID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_InstructorCourse_InsID",
-                table: "InstructorCourse",
-                column: "InsID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_StudentCourse_crsID",
-                table: "StudentCourse",
+                name: "IX_StudentCourses_crsID",
+                table: "StudentCourses",
                 column: "crsID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_StudentCourse_stdID",
-                table: "StudentCourse",
-                column: "stdID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Students_DeptId",
@@ -170,10 +162,10 @@ namespace Taskonemvc.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "InstructorCourse");
+                name: "InstructorCourses");
 
             migrationBuilder.DropTable(
-                name: "StudentCourse");
+                name: "StudentCourses");
 
             migrationBuilder.DropTable(
                 name: "Instrucrors");

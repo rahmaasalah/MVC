@@ -1,4 +1,4 @@
-﻿@model StudentDetailsVM
+﻿@* @model StudentDetailsVM
 
 <div class="row justify-content-center mt-4">
     <div class="col-md-6">
@@ -38,6 +38,98 @@
 
                     <dt class="col-sm-4">Department</dt>
                     <dd class="col-sm-8">@Html.DisplayFor(model => model.DepartmentName)</dd>
+            </div>
+
+            <div class="card-footer text-end">
+                <a asp-action="GetAll" asp-controller="Student" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+
+
+
+@model StudentDetailsVM
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-lg">
+
+            <div class="card-header bg-primary text-white text-center">
+                <h3 class="mb-0">Student Details</h3>
+            </div>
+
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-12 text-center">
+                        @if (!string.IsNullOrEmpty(Model.Image))
+                        {
+                            <img src="@Model.Image" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;" class="img-thumbnail" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Image Available</span>
+                        }
+                    </div>
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.StudentName)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.StudentName)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.StudentSSN)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.StudentSSN)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.StudentAge)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.StudentAge)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Address)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Address)</dd>
+
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.DepartmentName)</dd>
+                </dl>
+
+                <hr class="mt-4 mb-4" />
+
+                <h4 class="text-primary mb-3">Courses and Grades</h4>
+
+                @if (Model.CoursesResults != null && Model.CoursesResults.Any())
+                {
+                    <table class="table table-bordered table-striped">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Course Name</th>
+                                <th>Student Grade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var result in Model.CoursesResults)
+                            {
+                                var colorClass = result.IsPassed ? "text-success fw-bold" : "text-danger fw-bold";
+
+                                <tr>
+                                    <td>@result.CourseName</td>
+                                    <td class="@colorClass">
+                                        @result.StudentDegree
+                                    </td>
+                                    <td>
+                                        <span class="@colorClass">
+                                            @(result.IsPassed ? "Passed" : "Failed")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p class="alert alert-warning">No courses or grades found for this student.</p>
+                }
+
             </div>
 
             <div class="card-footer text-end">

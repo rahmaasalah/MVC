@@ -6,6 +6,8 @@ namespace Taskonemvc.Models
     {
         [Key]
         public int Num { get; set; }
+        public int Degree { get; set; }
+        public int MinDegree { get; set; }
         public string Name { get; set; }
         public string Topic { get; set; }
         public virtual List<StudentCourse> StudentCourse { get; set; } = new List<StudentCourse>();

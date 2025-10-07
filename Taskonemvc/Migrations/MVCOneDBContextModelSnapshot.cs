@@ -29,6 +29,12 @@ namespace Taskonemvc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Num"));
 
+                    b.Property<int>("Degree")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinDegree")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -110,19 +116,11 @@ namespace Taskonemvc.Migrations
                     b.Property<int>("Hours")
                         .HasColumnType("int");
 
-                    b.Property<int>("courseNum")
-                        .HasColumnType("int");
-
-                    b.Property<int>("instrucrorSSN")
-                        .HasColumnType("int");
-
                     b.HasKey("InsID", "CrsID");
 
-                    b.HasIndex("courseNum");
+                    b.HasIndex("CrsID");
 
-                    b.HasIndex("instrucrorSSN");
-
-                    b.ToTable("InstructorCourse");
+                    b.ToTable("InstructorCourses");
                 });
 
             modelBuilder.Entity("Taskonemvc.Models.Student", b =>
@@ -165,22 +163,14 @@ namespace Taskonemvc.Migrations
                     b.Property<int>("crsID")
                         .HasColumnType("int");
 
-                    b.Property<int>("courseNum")
-                        .HasColumnType("int");
-
                     b.Property<int>("grade")
-                        .HasColumnType("int");
-
-                    b.Property<int>("studentSSN")
                         .HasColumnType("int");
 
                     b.HasKey("stdID", "crsID");
 
-                    b.HasIndex("courseNum");
+                    b.HasIndex("crsID");
 
-                    b.HasIndex("studentSSN");
-
-                    b.ToTable("StudentCourse");
+                    b.ToTable("StudentCourses");
                 });
 
             modelBuilder.Entity("Taskonemvc.Models.Instrucror", b =>
@@ -198,13 +188,13 @@ namespace Taskonemvc.Migrations
                 {
                     b.HasOne("Taskonemvc.Models.Course", "course")
                         .WithMany("InstructorCourse")
-                        .HasForeignKey("courseNum")
+                        .HasForeignKey("CrsID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Taskonemvc.Models.Instrucror", "instrucror")
                         .WithMany("InstructorCourse")
-                        .HasForeignKey("instrucrorSSN")
+                        .HasForeignKey("InsID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -228,13 +218,13 @@ namespace Taskonemvc.Migrations
                 {
                     b.HasOne("Taskonemvc.Models.Course", "course")
                         .WithMany("StudentCourse")
-                        .HasForeignKey("courseNum")
+                        .HasForeignKey("crsID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Taskonemvc.Models.Student", "student")
                         .WithMany("StudentCourse")
-                        .HasForeignKey("studentSSN")
+                        .HasForeignKey("stdID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

@@ -18,7 +18,9 @@ namespace Taskonemvc.Controllers
                 return NotFound();
             }
             var std = db.Students.Include(s=> s.Department).FirstOrDefault(s=> s.SSN ==  id);
+            if (std == null) return NotFound();
             var dept = db.Departments.FirstOrDefault(d => d.Id == std.DeptId);
+            var studentCourses = db.StudentCourses.Where(sc => sc.stdID == id).Include(sc => sc.course).ToList();
 
             StudentDetailsVM stdvm = new StudentDetailsVM();
             stdvm.StudentSSN = std.SSN;
@@ -35,6 +37,16 @@ namespace Taskonemvc.Controllers
             }
             stdvm.StudentDepartment = std.DeptId;
             stdvm.DepartmentName = dept?.Name ?? "N/A";
+
+            foreach (var sc in studentCourses)
+            {
+                stdvm.CoursesResults.Add(new CourseResultVM
+                {
+                    CourseName = sc.course.Name,
+                    StudentDegree = sc.grade,
+                    MinDegree = sc.course.MinDegree
+                });
+            }
             return View(stdvm);
         }
         public IActionResult getAll()
