@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Taskonemvc.Context;
+using Taskonemvc.Filters;
 using Taskonemvc.Models;
 using Taskonemvc.ViewModel;
 
@@ -33,6 +34,7 @@ namespace Taskonemvc.Controllers
             return View("GetbyID", dep);
         }
         [HttpGet]
+        [AddFooterFilter]
         public IActionResult Add()
         {
             return View("Add");
@@ -122,6 +124,33 @@ namespace Taskonemvc.Controllers
             db.SaveChanges();
 
             return RedirectToAction(nameof(GetAll));
+        }
+
+        [HttpGet]
+        public IActionResult Add2()
+        {
+            return View("Add2");
+        }
+
+        [HttpPost]
+        [CheckDepartmentLocationFilter]
+        public IActionResult Add2(Department dep)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    db.Departments.Add(dep);
+                    db.SaveChanges();
+                    TempData["SuccessMessage"] = $"Department has been added {dep.Name} successfully!";
+                    return RedirectToAction(nameof(GetAll));
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", "An error occurred while saving the department.");
+                }
+            }
+            return View("Add2", dep);
         }
     }
 }

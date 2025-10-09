@@ -4,12 +4,18 @@ using Microsoft.EntityFrameworkCore;
 using Taskonemvc.Context;
 using Taskonemvc.Models;
 using Taskonemvc.ViewModel;
+using Microsoft.AspNetCore.Http;
 
 namespace Taskonemvc.Controllers
 {
     public class InstructorController : Controller
     {
         MVCOneDBContext db = new MVCOneDBContext();
+        private readonly ILogger<InstructorController> _logger;
+        public InstructorController(ILogger<InstructorController> logger)
+        {
+            _logger = logger;
+        }
         public IActionResult getAll()
         {
             var inst = db.Instrucrors.Include(i => i.Department).ToList();
@@ -58,8 +64,11 @@ namespace Taskonemvc.Controllers
             {
                 db.Instrucrors.Add(i);
                 db.SaveChanges();
+                _logger.LogInformation("Instructor with SSN {SSN} and Name {Name} has been successfully added.", i.SSN, i.Name);
+                TempData["SuccessMessage"] = $"Instructor {i.Name} has been added!";
                 return RedirectToAction(nameof(getAll));
             }
+            _logger.LogWarning("Attempted to add a new instructor but Name was missing or invalid. Model state invalid.");
             var dept = db.Departments.ToList();
             ViewBag.DepartmentList = new SelectList(dept, "Id", "Name");
             return View("Add", i);
@@ -121,6 +130,50 @@ namespace Taskonemvc.Controllers
                 return RedirectToAction(nameof(getAll));
             }
             return NotFound();
+        }
+
+        public IActionResult SetUserPreference(string username)
+        {
+            CookieOptions options = new CookieOptions
+            {
+                Expires = DateTime.Now.AddDays(30),
+                IsEssential = true
+            };
+
+            Response.Cookies.Append("LastUserName", username, options);
+
+            return Content($"Cookie Was Saved Successfully: {username}");
+        }
+
+        public IActionResult GetPreference()
+        {
+            string lastUser = Request.Cookies["LastUserName"];
+
+            if (string.IsNullOrEmpty(lastUser))
+            {
+                return Content("There is no saved name");
+            }
+
+            return Content($"Welcome! The last saved name is: {lastUser}");
+        }
+
+
+        public IActionResult SetSessionData()
+        {
+            HttpContext.Session.SetString("ManagerName", "Dr. Ahmed");
+            return Content("Manager name has been saved in session.");
+        }
+
+        public IActionResult GetSessionData()
+        {
+            string manager = HttpContext.Session.GetString("ManagerName");
+
+            if (string.IsNullOrEmpty(manager))
+            {
+                return Content("Manager name couldn't be found in session.");
+            }
+
+            return Content($"The Manager is: {manager}");
         }
     }
 }

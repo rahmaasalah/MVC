@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Taskonemvc.Context;
 using Taskonemvc.Models;
 using Taskonemvc.ViewModel;
+using Taskonemvc.Filters;
 
 namespace Taskonemvc.Controllers
 {
@@ -10,7 +12,7 @@ namespace Taskonemvc.Controllers
     {
         MVCOneDBContext db = new MVCOneDBContext();
 
-
+        [CheckUserFilter]
         public IActionResult Details(int? id)
         {
             if (id == null)
