@@ -10,10 +10,13 @@ namespace Taskonemvc.Controllers
 {
     public class InstructorController : Controller
     {
-        MVCOneDBContext db = new MVCOneDBContext();
+        //MVCOneDBContext db = new MVCOneDBContext();
+
+        private readonly MVCOneDBContext db; 
         private readonly ILogger<InstructorController> _logger;
-        public InstructorController(ILogger<InstructorController> logger)
+        public InstructorController(MVCOneDBContext context, ILogger<InstructorController> logger)
         {
+            this.db = context;
             _logger = logger;
         }
         public IActionResult getAll()

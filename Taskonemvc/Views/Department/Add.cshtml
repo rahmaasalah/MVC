@@ -9,6 +9,11 @@
         <label asp-for="Manager"></label>
         <input class="form form-control" asp-for="Manager" />
     </div>
+    <div class="form-group mb-3">
+        <label asp-for="Location"></label>
+        <input class="form-control" asp-for="Location" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
     <br />
     <input type="submit" name="Add" class="btn btn-success" />
 </form>

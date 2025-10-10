@@ -10,7 +10,14 @@ namespace Taskonemvc.Controllers
 {
     public class StudentController : Controller
     {
-        MVCOneDBContext db = new MVCOneDBContext();
+        //MVCOneDBContext db = new MVCOneDBContext();
+
+        private readonly MVCOneDBContext db;
+
+        public StudentController(MVCOneDBContext context)
+        {
+            this.db = context;
+        }
 
         [CheckUserFilter]
         public IActionResult Details(int? id)

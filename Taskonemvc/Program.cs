@@ -1,4 +1,7 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Serilog;
+using Taskonemvc.Context;
 using Taskonemvc.Filters;
 using Taskonemvc.Middleware;
 
@@ -9,6 +12,14 @@ builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
     .ReadFrom.Services(services)
     .Enrich.FromLogContext());
+
+var connectionString = "Data Source=.\\SQLEXPRESS;Initial Catalog=MVC_Task1;Integrated Security=True;Trust Server Certificate=True";
+builder.Services.AddDbContext<MVCOneDBContext>(options =>
+    options.UseSqlServer(connectionString));
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+    options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<MVCOneDBContext>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -24,7 +35,6 @@ builder.Services.AddControllersWithViews(options =>
 {
     options.Filters.Add(typeof(ExceptionHandleFilter));
 });
-
 var app = builder.Build();
 
 app.UseGlobalExceptionHandlerMiddleware();
@@ -41,15 +51,14 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseAuthentication();
 app.UseSession();
 app.UseAuthorization();
 
-app.MapStaticAssets();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
+    pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapRazorPages();
 
 app.Run();

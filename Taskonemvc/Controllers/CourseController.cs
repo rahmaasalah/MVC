@@ -7,7 +7,13 @@ namespace Taskonemvc.Controllers
 {
     public class CourseController : Controller
     {
-        MVCOneDBContext db = new MVCOneDBContext();
+        //MVCOneDBContext db = new MVCOneDBContext();
+        private readonly MVCOneDBContext db;
+
+        public CourseController(MVCOneDBContext context)
+        {
+            this.db = context;
+        }
 
         public IActionResult Index()
         {

@@ -9,7 +9,13 @@ namespace Taskonemvc.Controllers
 {
     public class DepartmentController : Controller
     {
-        MVCOneDBContext db = new MVCOneDBContext();
+        //MVCOneDBContext db = new MVCOneDBContext();
+        private readonly MVCOneDBContext db;
+
+        public DepartmentController(MVCOneDBContext context)
+        {
+            this.db = context;
+        }
         public IActionResult DeaiwithVM(int id)
         {
             var dept = db.Departments.Include(e=> e.students).Include(i=> i.Instrucrors).FirstOrDefault(d => d.Id == id);
